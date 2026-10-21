@@ -5,7 +5,7 @@ import { OBSERVATIONS, formatTime } from "@/lib/content";
 import { Badge } from "@/components/ui/Badge";
 
 export function TimelineWorkbench() {
-  const [selectedId, setSelectedId] = useState(OBSERVATIONS[0].id);
+  const [selectedId, setSelectedId] = useState<(typeof OBSERVATIONS)[number]["id"]>(OBSERVATIONS[0].id);
   const selected = OBSERVATIONS.find((item) => item.id === selectedId) ?? OBSERVATIONS[0];
   return <div className="workbench-grid">
     <section>

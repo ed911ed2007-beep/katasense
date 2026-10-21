@@ -1,29 +1,33 @@
 # Test Report — 2026-10-21
 
-## Passed without external packages
+## Current checkpoint
 
-- `package.json` and `tsconfig.json` parse as JSON.
-- Project contains all required page/component/document/migration/test groups (55 source/configuration files at report time).
-- Ten unique criteria are defined with bilingual labels and descriptions.
-- Demo labels appear in public/member fixtures; rules pages and documents expose pending verification status.
-- SQL draft defines 13 normalized tables, observation boundary trigger, row-level security, owner and active-grant policies.
-- Secret scan found no populated service-role key. No real video, account, signed URL, cloud resource, or production deployment was created.
-- Source inventory confirmed the supplied Phase 1 specification exists; its referenced `KataSense_專案開發規格_Codex.md` is absent from the searched OverTop tree.
+- Dependencies installed and `package-lock.json` generated.
+- Security-aligned runtime: Next.js 16.4.2 and React 19.2.4.
+- `npm audit --omit=dev`: **0 vulnerabilities**.
+- `npm run lint`: **PASS**.
+- `npm run typecheck`: **PASS**.
+- `npm test`: **PASS — 2 files, 5 tests**.
+- `npm run build`: **PASS — 19 routes generated**.
+- Playwright Chromium installed from the official Playwright CDN.
 
-## Blocked / not run
+## E2E checkpoint
 
-`npm install --offline --ignore-scripts` failed with `ENOTCACHED` for `@eslint/eslintrc`. The local npm cache contains Codex/opencode artifacts but not the Next.js/React toolchain. Therefore the following are **not passed and not claimed**:
+The first browser run was blocked because Chromium was not installed. After installation, the second run passed 3 of 4 tests and exposed an ambiguous selector in the workbench interaction test. The selector was corrected to use the exact accessible label.
 
-- ESLint
-- TypeScript compiler
-- Vitest / Testing Library
-- Playwright responsive E2E
-- Next.js production build
-- runtime browser inspection
-- PostgreSQL/Supabase migration and pgTAP integration
+The final four-test E2E regression run was intentionally interrupted at the user's request to save and continue later. It remains **not verified** and must be rerun:
 
-No lockfile was fabricated. Resolution requires an approved registry, internal artifact repository, or a reviewed offline dependency bundle. TLS verification remains enabled and no unknown mirror was used.
+```bash
+npm run test:e2e
+```
 
-## Required follow-up gate
+## Known limitations
 
-Install dependencies from the approved source, commit the generated lockfile, run `npm run lint && npm run typecheck && npm test && npm run build`, install approved Playwright Chromium assets, then run `npm run test:e2e`. Apply the SQL only to disposable local/staging Supabase after RLS review and negative authorization tests.
+- Full `npm audit` reports five high-severity findings in the development-only `eslint-config-next -> fast-glob -> micromatch -> braces` chain. npm offers no non-breaking fix; production dependencies report zero vulnerabilities.
+- PostgreSQL/Supabase migration and RLS policies have not been applied to a disposable database.
+- The referenced `KataSense_專案開發規格_Codex.md` source remains unavailable.
+- No GitHub remote, push, deployment, cloud resource, real account, or real video was created.
+
+## Next action
+
+Run the final E2E suite once. If all four tests pass, update this report and task statuses, then commit and configure/sync the GitHub remote.
