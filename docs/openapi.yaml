@@ -1,0 +1,17 @@
+openapi: 3.1.0
+info: { title: KataSense Future API, version: 0.1.0-draft }
+servers: []
+paths:
+  /api/v1/videos/{video_id}/signed-url:
+    post:
+      summary: Draft only; issue a short-lived private video URL after authorization
+      parameters:
+        - in: path
+          name: video_id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200": { description: Authorized URL with 60-second candidate TTL }
+        "401": { description: Authentication required }
+        "403": { description: Owner or active-grant check failed }
+        "404": { description: Video not found }

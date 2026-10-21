@@ -1,0 +1,16 @@
+# ER Diagram
+
+```mermaid
+erDiagram
+  PROFILES ||--o{ USER_ROLES : has
+  PROFILES ||--o{ ATHLETE_COACH_GRANTS : athlete
+  PROFILES ||--o{ ATHLETE_COACH_GRANTS : coach
+  PROFILES ||--o{ TRAINING_SESSIONS : owns
+  KATA_CATALOG ||--o{ TRAINING_SESSIONS : selected
+  TRAINING_SESSIONS ||--o{ TRAINING_VIDEOS : contains
+  TRAINING_VIDEOS ||--o{ VIDEO_CONSENTS : authorizes
+  TRAINING_VIDEOS ||--o{ MANUAL_OBSERVATIONS : annotated
+  CRITERIA ||--o{ MANUAL_OBSERVATIONS : categorizes
+  TRAINING_VIDEOS ||--o{ REVIEW_DECISIONS : reviewed
+  RULE_SOURCES ||--o{ RULE_REFERENCES : supports
+```

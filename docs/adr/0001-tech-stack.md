@@ -1,0 +1,3 @@
+# ADR-0001: Next.js App Router and local demo repository
+
+Status: accepted for Iteration 1. The supplied specification requires Next.js, strict TypeScript, Tailwind direction, Supabase, and Vercel. We use App Router and typed local fixtures now, with an interface boundary for future server repositories. Because the approved npm registry is unavailable, styling uses dependency-free CSS tokens instead of adding Tailwind packages during this iteration; adopting Tailwind is deferred until packages can be verified and locked. No unknown mirror, TLS bypass, cloud resource, or production data is used.

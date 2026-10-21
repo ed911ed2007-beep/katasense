@@ -1,0 +1,3 @@
+import { describe, expect, it } from "vitest";
+import { CRITERIA, KATA_DEMOS, OBSERVATIONS, WKF_SOURCE } from "@/lib/content";
+describe("reviewed local content",()=>{it("contains ten unique observation labels",()=>{expect(CRITERIA).toHaveLength(10);expect(new Set(CRITERIA.map(x=>x.slug)).size).toBe(10)});it("keeps traceability and pending status",()=>{expect(WKF_SOURCE.url).toMatch(/^https:\/\/www\.wkf\.net\//);expect(WKF_SOURCE.status).toContain("待")});it("labels every kata fixture",()=>{expect(KATA_DEMOS.every(x=>x.status.includes("示範資料"))).toBe(true)});it("keeps timestamps valid",()=>{expect(OBSERVATIONS.every(x=>x.atMs>=0&&x.atMs<=125000)).toBe(true)})});
