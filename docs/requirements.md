@@ -29,3 +29,11 @@ KataSense is a Traditional Chinese training-analysis workspace for visitors, kar
 ## Out of scope and blockers
 
 No real account, upload, signed URL, paid cloud resource, deployment, automated score, Bunkai, team synchronization, or generative-image transfer. Before real upload, humans must decide minor/guardian policy, retention, file limits, region/budget, and grant invitation flow. WKF content is a 2026 baseline pending article-by-article human verification.
+
+## 第二版：每日練習與知識平台（2026-10-24）
+
+依使用者核准的第二版規劃，沿用現有程式，新增每日內容、知識庫、詳情頁及訓練總覽。資訊架構靈感來自隨附 guanyin 摘要；未宣稱已驗證該網站的技術或複製其品牌、素材、資料模型。
+
+新增 /knowledge、/knowledge/[slug]、/daily、/kata/[slug]；保留既有路由。首頁依台北日期選取共用編輯練習內容，近七日回顧是確定性輪替，不是歷史發布紀錄。搜尋結合文字與分類，可重設及呈現空狀態。原型表單只做瀏覽器驗證與本機回饋，不送出或保存輸入。
+
+第二版不啟用 Auth、影片、Supabase、AI 或部署。原始 v1.0 規格尚缺，WKF 資料保持待查核；本輪依使用者明確核准的第二版功能邊界實作，尚不能宣稱原規格整體驗收完成。

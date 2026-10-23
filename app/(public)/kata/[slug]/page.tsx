@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { KATA_DEMOS } from "@/lib/content";
+export default async function KataDetail({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const kata = KATA_DEMOS.find(item => item.id === slug); if (!kata) notFound(); return <div className="page narrow"><Link className="back-link" href="/kata">← 返回 Kata 目錄</Link><header className="page-header"><span className="badge badge--demo">{kata.status}</span><h1>{kata.name}</h1><p>此為資料結構示範，尚未收錄已查核的 Kata 名稱與背景。</p></header><section className="knowledge-card"><h2>來源與版本</h2><p>官方來源、版本、條款與查核日期：待查核。</p><p>證據狀態：UNVALIDATED</p><Link className="text-link" href="/rules">查看來源查核說明 →</Link></section><section className="notice"><h2>先從觀察方法開始</h2><p>以下為通用練習方法，尚未建立與此 Kata 的技術關聯。</p><Link className="text-link" href="/knowledge">探索練習知識 →</Link></section></div>; }

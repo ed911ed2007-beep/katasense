@@ -1,3 +1,3 @@
-import { EmptyState } from "@/components/ui/EmptyState";
-export const metadata = { title: "訓練比較" };
-export default function ComparePage() { return <div className="page"><header className="page-header"><p className="eyebrow">COMPARE</p><h1>訓練比較</h1><p>只比較真實且獲授權的歷史資料；不會用假趨勢填滿畫面。</p></header><EmptyState title="還沒有可比較的訓練" body="至少需要兩筆真實訓練紀錄。Iteration 1 不接受影片，因此不顯示虛構趨勢。" action="返回儀表板" href="/dashboard" /></div>; }
+import Link from "next/link";
+export const metadata = { title: "訓練比較｜KataSense" };
+export default function ComparePage() { return <div className="page"><header className="page-header"><p className="eyebrow">REFLECT, SIDE BY SIDE</p><h1>把兩次練習，放在一起回顧。</h1><p>比較人工觀察與練習重點。尚無真實紀錄，不顯示分數或 AI 趨勢。</p><span className="badge badge--demo">示範介面 · 無真實影片</span></header><div className="comparison-grid">{["第一次練習", "第二次練習"].map(label => <section key={label} className="knowledge-card"><h2>{label}</h2><div className="compare-placeholder">尚無可選取的訓練紀錄</div><p>未選取影片 · 無時間戳記 · 無人工回饋</p></section>)}</div><section className="empty-state"><h2>還沒有可比較的訓練</h2><p>未來需有兩筆獲授權的紀錄，才能比較觀察內容。</p><Link className="button button--secondary" href="/dashboard">返回儀表板</Link></section></div>; }

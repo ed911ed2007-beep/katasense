@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const nav = [
-  ["首頁", "/"], ["觀察指標", "/criteria"], ["規則來源", "/rules"], ["Kata", "/kata"], ["儀表板", "/dashboard"]
+  ["首頁", "/"], ["知識庫", "/knowledge"], ["觀察指標", "/criteria"], ["規則來源", "/rules"], ["Kata", "/kata"], ["儀表板", "/dashboard"]
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {

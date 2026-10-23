@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { knowledgeRepository, EVIDENCE_LABELS } from "@/lib/knowledge";
+import { CRITERIA } from "@/lib/content";
+import { KnowledgeCard } from "@/components/knowledge/KnowledgeCard";
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props) { const article = await knowledgeRepository.find((await params).slug); return { title: article ? `${article.title}｜KataSense` : "找不到知識" }; }
+export default async function KnowledgeDetail({ params }: Props) {
+  const article = await knowledgeRepository.find((await params).slug); if (!article) notFound();
+  const related = (await knowledgeRepository.list()).filter(item => item.slug !== article.slug && item.criterionSlugs.some(slug => article.criterionSlugs.includes(slug)));
+  return <div className="page"><nav aria-label="麵包屑" className="back-link"><Link href="/">首頁</Link> / <Link href="/knowledge">知識庫</Link> / {article.category}</nav><header className="page-header"><p className="eyebrow">{article.category} · {article.minutes} 分鐘</p><span className="badge badge--info">{EVIDENCE_LABELS[article.evidenceStatus]}</span><h1>{article.title}</h1><p>{article.summary}</p></header><div className="knowledge-detail"><article><section className="knowledge-card"><h2>這次可以怎麼練</h2><ol className="practice-steps">{article.steps.map(step => <li key={step}>{step}</li>)}</ol></section><section className="notice"><h2>適用限制</h2><p>{article.limitations}</p><p>訓練觀察不等同 WKF 正式裁判評分。</p></section><Link className="button" href="/sessions/demo">到示範工作台留下觀察</Link></article><aside className="knowledge-card"><h2>相關觀察面向</h2><ul>{article.criterionSlugs.map(slug => { const criterion = CRITERIA.find(item => item.slug === slug); return <li key={slug}><Link className="text-link" href={`/criteria/${slug}`}>{criterion?.nameZh} · {criterion?.nameEn}</Link></li>; })}</ul><h2>內容與證據</h2><dl className="evidence-list"><dt>內容來源</dt><dd>{article.source.title}</dd><dt>版本</dt><dd>{article.source.version}</dd><dt>官方條款</dt><dd>{article.source.article ?? "不適用；非官方規則摘錄"}</dd><dt>來源查核日期</dt><dd>{article.source.checkedAt ?? "尚未查核"}</dd><dt>證據狀態</dt><dd>{article.evidenceStatus}</dd></dl><Link className="text-link" href="/rules">查看規則來源與查核狀態 →</Link></aside></div>{related.length > 0 && <section className="related-section"><h2>延伸練習</h2><div className="knowledge-grid">{related.map(item => <KnowledgeCard key={item.slug} article={item} />)}</div></section>}</div>;
+}
