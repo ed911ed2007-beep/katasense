@@ -14,3 +14,7 @@
 ## 第二版 — 2026-10-24
 
 使用者已核准實作。每日內容、知識庫／詳情、Mock repository、儀表板與比較／表單原型已實作；本輪驗證見 `docs/validation-20261024.md`。原表 Iteration 1 狀態保留為歷史紀錄，不代表缺少原始規格的整體驗收。真實 DB／RLS／AI／影片仍未驗證且未啟用。
+
+## 2026-10-27：登入／資料庫串接
+
+已實作既有帳號登入／登出、Supabase 個人紀錄 repository、文字表單與 RLS migration。公開註冊、影片、AI 與部署未開放。使用者已有 Supabase 專案，將自行設定 .env.local。設定與雲端驗收待完成，見 docs/supabase-setup.md 與本輪驗證報告。

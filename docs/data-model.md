@@ -11,3 +11,8 @@ Retention is unresolved and therefore no destructive cleanup job is activated. `
 `KnowledgeRepository.list/find` 與 `TrainingRepository.list` 為資料介面；Mock adapters 每次回傳獨立資料，畫面不直接持有訓練 fixture。Future Supabase Adapter 應實作相同介面，必須另行加入伺服器授權與資料驗證；目前未實作或連接。Daily selection 為日期／文章索引的衍生結果，不需假造發布資料表。
 
 既有 SQL migration、RLS 與私人影片模型保留，沒有變更／執行。資料庫安全仍 NOT_VERIFIED。
+
+
+## 2026-10-27：登入與個人文字紀錄
+
+新增 PersonalTrainingRepository，使用 TrainingRecord，與 DemoSession 介面分開以避免把個人紀錄標成示範。Supabase adapter 使用既有 training_sessions 新增 title 欄位，保留 athlete_id/recorded_at/notes。日期以台北午夜儲存 UTC。0002 在 0001 後開啟所有 draft table RLS、撤回非本輪功能的資料權限、移除教練 session 讀取、補上本人新增與 profile trigger/backfill。實際雲端仍 NOT_VERIFIED。

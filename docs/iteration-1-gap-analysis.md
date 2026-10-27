@@ -48,3 +48,8 @@ Read-only inspection commands completed with exit 0. No npm ci, lint, typecheck,
 3. Create a feature branch while preserving existing mode-only changes; implement only verified gaps.
 4. Complete schema/security review and run required checks, recording actual exit codes and environmental blockers.
 5. Update README, acceptance and handoff/validation documents; GitHub Issue/PR work requires a configured remote.
+
+
+## 2026-10-27：登入與個人文字紀錄
+
+基線 7730093、分支 feature/katasense-v2-knowledge、開始時工作樹乾淨。新增 Auth 與個人資料 adapter、登入／登出、個人訓練新增／列表／詳情，以及 0002 migration。登入與資料庫串接由本輪使用者明確核准。原 v1.0 規格仍缺，WKF 與私人影片範圍不變；雲端設定與 Auth/PostgREST 整合驗收待使用者設定。

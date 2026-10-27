@@ -13,3 +13,8 @@ Required states: demo, empty, disabled upload, selected marker, pending source v
 KnowledgeExplorer 提供具標籤的搜尋、分類、清除及 role=status 結果數；Detail 提供麵包屑、練習步驟、限制、來源與相關內容。DailyFeature、KnowledgeCard 共用於列表、首頁、詳情及近七日回顧。
 
 Dashboard 明確區分示範紀錄、待教練覆核及未啟用 AI。Compare 為雙欄空容器，手機改單欄。SessionPrototype 的必填欄位與同意勾選由原生驗證處理，完成後顯示未儲存訊息。未知 session 仍回傳 not-found，不構成真實授權機制。
+
+
+## 2026-10-27：登入與個人文字紀錄
+
+新增 LoginForm／LogoutForm、個人儀表板與文字 SessionForm，均有 pending 與錯誤狀態。demo 模式保留舊流程；supabase 模式的私人頁面未登入導向 /login，缺連線設定時顯示未啟用，不收集密碼。登入後紀錄為個人資料，不標成示範。

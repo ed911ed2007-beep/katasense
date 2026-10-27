@@ -18,3 +18,6 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - run: npm run test:e2e:auth
+      - run: npm install --prefix /tmp/katasense-sql-validation --no-audit --no-fund @electric-sql/pglite@0.5.12
+      - run: node supabase/tests/run-local.mjs /tmp/katasense-sql-validation
