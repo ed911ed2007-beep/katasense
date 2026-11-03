@@ -1,10 +1,8 @@
-import Link from "next/link";
-import { CRITERIA } from "@/lib/content";
+import { HomeDemo } from "@/components/home/HomeDemo";
 import { knowledgeRepository, selectDaily, taipeiDate } from "@/lib/knowledge";
-import { DailyFeature } from "@/components/knowledge/DailyFeature";
-import { KnowledgeCard } from "@/components/knowledge/KnowledgeCard";
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
-  const articles = await knowledgeRepository.list(); const date = taipeiDate(new Date()); const daily = selectDaily(articles, date);
-  return <><section className="v2-hero"><div><p className="eyebrow">KATASENSE / PRACTICE WITH INTENT</p><span className="badge badge--info">第二版 · 本機訓練原型</span><h1>今天，<br />讓一個動作<br /><em>更有理解。</em></h1><p className="lead">從每天的一個觀察，到每次練習的回顧。把知識、人工回饋與訓練紀錄，連成持續進步的路徑。</p><div className="actions"><Link className="button" href="/knowledge">探索練習知識 →</Link><Link className="button button--secondary" href="/sessions/demo">開啟工作台示範</Link></div></div><div className="practice-map"><span className="map-kanji" aria-hidden="true">型</span><p>觀察 → 練習 → 紀錄 → 覆核</p><div className="map-note">HUMAN INSIGHT, EVERY STEP.<br />由教練判讀，讓回饋有脈絡。</div></div></section><div className="section">{daily && <DailyFeature article={daily} date={date} />}<p><Link className="text-link" href="/daily">回顧最近七天練習主題 →</Link></p></div><section className="section v2-library"><div className="section-heading"><div><p className="eyebrow">KNOWLEDGE, IN PRACTICE</p><h2>理解，是練習的一部分。</h2></div><Link className="text-link" href="/knowledge">瀏覽完整知識庫 →</Link></div><div className="knowledge-grid">{articles.slice(0, 3).map(article => <KnowledgeCard key={article.slug} article={article} />)}</div></section><section className="dark-section"><div><p className="eyebrow">TEN LENSES</p><h2>用十個角度，<br />看見練習的細節。</h2><p>人工觀察標籤，非官方分項計分。規則對照仍待逐條查核。</p><Link className="button" href="/criteria">探索十項觀察</Link></div><div className="criterion-pills">{CRITERIA.map(item => <Link key={item.slug} href={`/criteria/${item.slug}`}>{item.nameZh}<small>{item.nameEn}</small></Link>)}</div></section><section className="section"><div className="section-heading"><div><p className="eyebrow">YOUR TRAINING SPACE</p><h2>讓每次回顧，有下一步。</h2></div><Link className="button button--secondary" href="/dashboard">進入訓練儀表板 →</Link></div><div className="feature-grid"><article><span>01 / RECORD</span><h3>整理訓練線索</h3><p>示範工作台用時間戳記與觀察面向整理人工筆記。</p></article><article><span>02 / REVIEW</span><h3>保留教練覆核</h3><p>練習提示由平台編輯；正式訓練回饋需教練確認。</p></article><article><span>03 / AI</span><h3>AI 分析尚未啟用</h3><p>目前無真實上傳、個人化模型或自動評分。</p></article></div></section></>;
+  const articles = await knowledgeRepository.list();
+  const date = taipeiDate(new Date());
+  return <HomeDemo daily={selectDaily(articles, date)} date={date} />;
 }

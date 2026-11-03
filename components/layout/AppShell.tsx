@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 const nav = [
@@ -6,6 +9,8 @@ const nav = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  if (pathname === "/") return <>{children}</>;
   return <>
     <a className="skip-link" href="#main-content">跳到主要內容</a>
     <header className="site-header"><div className="header-inner">
