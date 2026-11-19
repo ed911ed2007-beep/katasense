@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karate Digital Training & Knowledge Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP/KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Karate & UI Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            karate: {
+              red: '#DC2626',
+              darkred: '#991B1B',
+              black: '#111827',
+              gray: '#1F2937',
+              light: '#F9FAFB'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'Noto Sans KR', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .bg-karate-pattern {
+      background-color: #111827;
+      background-image: radial-gradient(rgba(220, 38, 38, 0.15) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .badge-belt {
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-karate-red selection:text-white">
+
+  <!-- ==================== HEADER & NAV ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-karate-red rounded-lg flex items-center justify-center text-white text-xl font-black shadow-md">
+          空
+        </div>
+        <div>
+          <span class="text-xl font-black tracking-tight text-gray-900 block leading-none">KARATE<span class="text-karate-red">.AI</span></span>
+          <span class="text-xs text-gray-500 font-semibold tracking-wider uppercase" id="nav-subtitle">Digital Training Platform</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-gray-600">
+        <a href="#hero" class="hover:text-karate-red transition" id="nav-home">首頁</a>
+        <a href="#daily" class="hover:text-karate-red transition" id="nav-daily">今日訓練</a>
+        <a href="#knowledge" class="hover:text-karate-red transition" id="nav-knowledge">技術百科</a>
+        <a href="#ai-features" class="hover:text-karate-red transition" id="nav-ai">AI 智慧分析</a>
+        <a href="#events" class="hover:text-karate-red transition" id="nav-events">最新賽事</a>
+      </nav>
+
+      <!-- Language Switcher Dropdown & Mobile Menu Button -->
+      <div class="flex items-center space-x-3">
+        <!-- Language Switcher -->
+        <div class="relative inline-block text-left">
+          <div class="flex items-center bg-gray-100 p-1 rounded-lg border border-gray-200 text-xs font-semibold">
+            <button onclick="setLanguage('zh')" id="btn-lang-zh" class="px-2.5 py-1.5 rounded-md transition duration-200 bg-white text-karate-red shadow-sm">繁中</button>
+            <button onclick="setLanguage('en')" id="btn-lang-en" class="px-2.5 py-1.5 rounded-md transition duration-200 text-gray-600 hover:text-gray-900">EN</button>
+            <button onclick="setLanguage('ja')" id="btn-lang-ja" class="px-2.5 py-1.5 rounded-md transition duration-200 text-gray-600 hover:text-gray-900">日本語</button>
+            <button onclick="setLanguage('ko')" id="btn-lang-ko" class="px-2.5 py-1.5 rounded-md transition duration-200 text-gray-600 hover:text-gray-900">한국어</button>
+          </div>
+        </div>
+
+        <!-- Mobile menu icon -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white px-4 pt-2 pb-4 space-y-2">
+      <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" id="mnav-home">首頁</a>
+      <a href="#daily" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" id="mnav-daily">今日訓練</a>
+      <a href="#knowledge" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" id="mnav-knowledge">技術百科</a>
+      <a href="#ai-features" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" id="mnav-ai">AI 智慧分析</a>
+      <a href="#events" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50" id="mnav-events">最新賽事</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative bg-karate-pattern text-white py-20 lg:py-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center space-x-2 bg-karate-red/20 border border-karate-red/40 px-3.5 py-1.5 rounded-full text-xs font-semibold text-red-300">
+            <span class="w-2 h-2 rounded-full bg-karate-red animate-pulse"></span>
+            <span id="hero-tag">Karate Digital Training & Knowledge Platform</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight" id="hero-title">
+            傳統武道精神 <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400">融入現代 AI 智慧訓練</span>
+          </h1>
+
+          <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed" id="hero-desc">
+            彙整中、英、日、韓四國空手道知識庫，結合結構化型 (Kata) 與組手 (Kumite) 解析、訓練日誌與 OpenCV 動態姿勢比對，為道館與學員打造全方位訓練生態。
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <a href="#knowledge" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-karate-red hover:bg-karate-darkred text-white font-bold text-base shadow-lg shadow-red-900/40 transition duration-300 text-center flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-book-bookmark"></i>
+              <span id="hero-cta-knowledge">探索技術資料庫</span>
+            </a>
+            <a href="#ai-features" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gray-800 hover:bg-gray-700 border border-gray-700 text-white font-bold text-base transition duration-300 text-center flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-robot"></i>
+              <span id="hero-cta-ai">體驗 AI 助教預覽</span>
+            </a>
+          </div>
+
+          <!-- Quick stats -->
+          <div class="grid grid-cols-3 gap-4 pt-8 border-t border-gray-800 text-center lg:text-left">
+            <div>
+              <div class="text-2xl lg:text-3xl font-black text-white">40+</div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider" id="stat-kata">精選 Kata 典藏</div>
+            </div>
+            <div>
+              <div class="text-2xl lg:text-3xl font-black text-red-500">4 Languages</div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider" id="stat-i18n">中/英/日/韓 多語系</div>
+            </div>
+            <div>
+              <div class="text-2xl lg:text-3xl font-black text-white">AI Vision</div>
+              <div class="text-xs text-gray-400 uppercase tracking-wider" id="stat-pose">姿勢角度估算</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Graphic -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-gray-900/90 border border-gray-800 rounded-2xl p-6 shadow-2xl backdrop-blur-sm">
+            <div class="flex justify-between items-center pb-4 border-b border-gray-800 mb-4">
+              <span class="text-xs font-bold text-karate-red tracking-widest uppercase" id="hero-card-badge">HOT FEATURE</span>
+              <span class="text-xs text-gray-400"><i class="fa-solid fa-circle text-green-500 mr-1 text-[10px]"></i> Live Sync</span>
+            </div>
+            <!-- Featured Item inside Hero Card -->
+            <div class="space-y-4">
+              <div class="aspect-video bg-gray-800 rounded-lg overflow-hidden relative flex items-center justify-center border border-gray-700 group">
+                <div class="text-center p-4">
+                  <div class="w-12 h-12 bg-karate-red/20 text-karate-red rounded-full flex items-center justify-center mx-auto mb-2 text-xl">
+                    <i class="fa-solid fa-child-reaching"></i>
+                  </div>
+                  <span class="font-bold text-white text-lg block" id="hero-card-title">観空大 (Kanku-Dai)</span>
+                  <span class="text-xs text-gray-400" id="hero-card-sub">松濤館流 核心代表型</span>
+                </div>
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                  <a href="#knowledge" class="bg-white text-gray-900 font-bold px-4 py-2 rounded-lg text-sm shadow-md" id="hero-card-btn">檢視技術細節</a>
+                </div>
+              </div>
+              
+              <div class="bg-gray-800/60 p-3 rounded-lg border border-gray-700/50 flex items-center justify-between text-xs">
+                <span class="text-gray-300" id="hero-card-focus">關鍵要點：視線仰望天際 (開手交叉)</span>
+                <span class="bg-red-500/20 text-red-400 font-bold px-2 py-0.5 rounded">黑帶必修</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DAILY FOCUS / DASHBOARD ==================== -->
+  <section id="daily" class="py-16 bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-bold text-karate-red uppercase tracking-widest block mb-1" id="daily-subtitle">DAILY TRAINING DASHBOARD</span>
+          <h2 class="text-3xl font-black text-gray-900 tracking-tight" id="daily-title">今日訓練與焦點項目</h2>
+        </div>
+        <p class="text-sm text-gray-500 mt-2 md:mt-0" id="daily-date-info">每日零時自動切換核心推薦與訓練講習倒數</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1: Daily Technique -->
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-red-100 text-karate-red font-bold text-xs rounded-full" id="card1-badge">今日精選技術</span>
+              <i class="fa-solid fa-bolt text-amber-500"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 mb-2" id="card1-title">前踢 (Mae-geri)</h3>
+            <p class="text-sm text-gray-600 mb-4" id="card1-desc">提膝、伸展、迅速收膝三階段動作分解。強調膝關節高度與軸足重心固定。</p>
+          </div>
+          <div class="pt-4 border-t border-gray-200 flex justify-between items-center text-xs font-semibold text-gray-500">
+            <span id="card1-diff">難易度：初級~中級</span>
+            <a href="#knowledge" class="text-karate-red hover:underline" id="card1-link">詳情 <i class="fa-solid fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Card 2: Weekly Kata -->
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 hover:shadow-lg transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-blue-100 text-blue-700 font-bold text-xs rounded-full" id="card2-badge">本週重點型</span>
+              <i class="fa-solid fa-trophy text-blue-500"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-gray-900 mb-2" id="card2-title">平安初段 (Heian Shodan)</h3>
+            <p class="text-sm text-gray-600 mb-4" id="card2-desc">基礎前屈立與下段掃技巧。重點著重於轉身時的步幅寬度與重心平衡不浮動。</p>
+          </div>
+          <div class="pt-4 border-t border-gray-200 flex justify-between items-center text-xs font-semibold text-gray-500">
+            <span id="card2-belt">推薦腰帶：9級 (黃帶)</span>
+            <a href="#knowledge" class="text-karate-red hover:underline" id="card2-link">步驟分解 <i class="fa-solid fa-arrow-right ml-1"></i></a>
+          </div>
+        </div>
+
+        <!-- Card 3: Tournament Countdown -->
+        <div class="bg-gray-900 text-white rounded-2xl p-6 hover:shadow-lg transition duration-300 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 text-gray-800 text-8xl font-black opacity-40 select-none">
+            <i class="fa-solid fa-stopwatch"></i>
+          </div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 bg-red-600 text-white font-bold text-xs rounded-full" id="card3-badge">賽事倒數</span>
+              <i class="fa-solid fa-calendar-days text-red-400"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-1" id="card3-title">世界空手道錦標賽</h3>
+            <p class="text-xs text-gray-400 mb-4" id="card3-sub">World Karate Championship 2026</p>
+
+            <!-- Countdown grid -->
+            <div class="grid grid-cols-3 gap-2 text-center my-2">
+              <div class="bg-gray-800 p-2 rounded-lg">
+                <span class="block text-xl font-black text-red-400">42</span>
+                <span class="text-[10px] text-gray-400 uppercase" id="cd-days">DAYS</span>
+              </div>
+              <div class="bg-gray-800 p-2 rounded-lg">
+                <span class="block text-xl font-black text-white">14</span>
+                <span class="text-[10px] text-gray-400 uppercase" id="cd-hours">HOURS</span>
+              </div>
+              <div class="bg-gray-800 p-2 rounded-lg">
+                <span class="block text-xl font-black text-white">30</span>
+                <span class="text-[10px] text-gray-400 uppercase" id="cd-mins">MINS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-800 relative z-10 flex justify-between items-center text-xs text-gray-400">
+            <span id="card3-loc"><i class="fa-solid fa-location-dot mr-1"></i> 日本東京武道館</span>
+            <a href="#events" class="text-red-400 font-bold hover:underline" id="card3-reg">賽事規程</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STRUCTURED KNOWLEDGE BASE ==================== -->
+  <section id="knowledge" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold text-karate-red uppercase tracking-widest block mb-1" id="kb-subtitle">STRUCTURED KNOWLEDGE BASE</span>
+        <h2 class="text-3xl font-black text-gray-900 tracking-tight" id="kb-title">結構化空手道技術百科</h2>
+        <p class="text-gray-600 text-sm mt-3" id="kb-desc">將空手道技術結構化拆解：涵蓋名稱對照、難易度、動作關鍵要點、常見錯誤與影音參考。</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-10">
+        <button onclick="filterKb('all')" id="tab-all" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-karate-red text-white shadow-sm transition">全部分類</button>
+        <button onclick="filterKb('kihon')" id="tab-kihon" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">基本技 (Kihon)</button>
+        <button onclick="filterKb('kata')" id="tab-kata" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">型 (Kata)</button>
+        <button onclick="filterKb('kumite')" id="tab-kumite" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">組手 (Kumite)</button>
+        <button onclick="filterKb('belt')" id="tab-belt" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition">段級制度 (Belt)</button>
+      </div>
+
+      <!-- Knowledge Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Technique 1: Kanku-Dai -->
+        <div class="kb-card kata bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <span class="px-2.5 py-1 bg-black text-white text-[11px] font-bold rounded-md uppercase" id="item1-belt">黑帶 (1st Dan)</span>
+              <span class="text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200" id="item1-diff">高階 Kata</span>
+            </div>
+            
+            <h3 class="text-2xl font-black text-gray-900 mb-1" id="item1-title">觀空大 (Kanku-Dai)</h3>
+            <span class="text-xs font-semibold text-gray-400 block mb-4" id="item1-sub">かんくうだい / 觀空大</span>
+
+            <p class="text-gray-600 text-xs leading-relaxed mb-4" id="item1-desc">
+              松濤館流經典大型 Kata，共有 65 個動作。動作始於雙手抬至額前形成三角形觀看天空，象徵與天際合一。
+            </p>
+
+            <div class="space-y-2 mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <div class="text-xs font-bold text-gray-800" id="item1-key-head">動作關鍵要點：</div>
+              <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside" id="item1-key-list">
+                <li>雙手仰望天空時視線聚焦於開手三角形中心</li>
+                <li>跳躍旋轉 360 度時著地重心必須維持前屈立</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 mb-4 bg-red-50 p-3 rounded-lg border border-red-100">
+              <div class="text-xs font-bold text-karate-red" id="item1-err-head">常見錯誤：</div>
+              <p class="text-xs text-red-700" id="item1-err-text">轉身時軸足滑動導致角度不精準、手刀防守 (Shuto-uke) 肘部過度張開。</p>
+            </div>
+          </div>
+
+          <div class="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-gray-500">
+            <span id="item1-cat"><i class="fa-solid fa-shapes mr-1"></i> 型 Kata</span>
+            <span class="text-karate-red font-bold hover:underline cursor-pointer" id="item1-btn">檢視詳細步驟 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+          </div>
+        </div>
+
+        <!-- Technique 2: Heian Shodan -->
+        <div class="kb-card kata bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <span class="px-2.5 py-1 bg-amber-400 text-gray-900 text-[11px] font-bold rounded-md uppercase" id="item2-belt">黃帶 (9th Kyu)</span>
+              <span class="text-xs text-green-700 font-bold bg-green-50 px-2 py-0.5 rounded border border-green-200" id="item2-diff">初階 Kata</span>
+            </div>
+            
+            <h3 class="text-2xl font-black text-gray-900 mb-1" id="item2-title">平安初段 (Heian Shodan)</h3>
+            <span class="text-xs font-semibold text-gray-400 block mb-4" id="item2-sub">へいあんしょだん / 平安初段</span>
+
+            <p class="text-gray-600 text-xs leading-relaxed mb-4" id="item2-desc">
+              入門必修型，訓練基本步法（前屈立）與下段掃防守、追突（Oi-zuki）配合，建立穩固的基礎。
+            </p>
+
+            <div class="space-y-2 mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <div class="text-xs font-bold text-gray-800" id="item2-key-head">動作關鍵要點：</div>
+              <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside" id="item2-key-list">
+                <li>前屈立步幅保持腳長兩倍，後腳尖外展45度</li>
+                <li>出拳與步法著地瞬間必須一致（極限發力）</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 mb-4 bg-red-50 p-3 rounded-lg border border-red-100">
+              <div class="text-xs font-bold text-karate-red" id="item2-err-head">常見錯誤：</div>
+              <p class="text-xs text-red-700" id="item2-err-text">轉身時兩腳軌跡在一條直線上導致身體搖晃。</p>
+            </div>
+          </div>
+
+          <div class="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-gray-500">
+            <span id="item2-cat"><i class="fa-solid fa-shapes mr-1"></i> 型 Kata</span>
+            <span class="text-karate-red font-bold hover:underline cursor-pointer" id="item2-btn">檢視詳細步驟 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+          </div>
+        </div>
+
+        <!-- Technique 3: Gyaku-Zuki -->
+        <div class="kb-card kihon kumite bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-3">
+              <span class="px-2.5 py-1 bg-blue-600 text-white text-[11px] font-bold rounded-md uppercase" id="item3-belt">全級位通用</span>
+              <span class="text-xs text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200" id="item3-diff">基本技 / 組手</span>
+            </div>
+            
+            <h3 class="text-2xl font-black text-gray-900 mb-1" id="item3-title">逆突 (Gyaku-zuki)</h3>
+            <span class="text-xs font-semibold text-gray-400 block mb-4" id="item3-sub">ぎゃくづき / 反手直拳</span>
+
+            <p class="text-gray-600 text-xs leading-relaxed mb-4" id="item3-desc">
+              空手道比賽得分率最高的組手攻擊技術。利用後腳蹬地、腰部快速旋轉將力量傳導至前拳。
+            </p>
+
+            <div class="space-y-2 mb-4 bg-gray-50 p-3 rounded-lg border border-gray-100">
+              <div class="text-xs font-bold text-gray-800" id="item3-key-head">動作關鍵要點：</div>
+              <ul class="text-xs text-gray-600 space-y-1 list-disc list-inside" id="item3-key-list">
+                <li>髖關節 (Hip rotation) 爆發力旋轉驅動</li>
+                <li>打擊後迅速殘心 (Zanshin) 撤回收拳</li>
+              </ul>
+            </div>
+
+            <div class="space-y-2 mb-4 bg-red-50 p-3 rounded-lg border border-red-100">
+              <div class="text-xs font-bold text-karate-red" id="item3-err-head">常見錯誤：</div>
+              <p class="text-xs text-red-700" id="item3-err-text">出拳時前膝向內扣、肩部抬高未沉肩。</p>
+            </div>
+          </div>
+
+          <div class="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-gray-500">
+            <span id="item3-cat"><i class="fa-solid fa-hand-fist mr-1"></i> 基本技 / 組手</span>
+            <span class="text-karate-red font-bold hover:underline cursor-pointer" id="item3-btn">檢視詳細步驟 <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== AI ASSISTANT & POSE ESTIMATION PREVIEW ==================== -->
+  <section id="ai-features" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+    <!-- Grid overlay -->
+    <div class="absolute inset-0 bg-karate-pattern opacity-50"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-red-400 uppercase tracking-widest block mb-1" id="ai-subtitle">AI-POWERED KARATE TRAINING</span>
+        <h2 class="text-3xl font-black text-white tracking-tight" id="ai-title">前瞻 AI 智慧教練與姿勢比對</h2>
+        <p class="text-gray-400 text-sm mt-3" id="ai-desc">結合大語言模型與 MediaPipe / OpenCV 關節角度辨識，提供精準的技術問答與視覺化報告。</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        
+        <!-- Feature 1: AI Assistant Chat Interface Demo -->
+        <div class="bg-gray-800/90 border border-gray-700 rounded-2xl p-6 shadow-2xl">
+          <div class="flex items-center justify-between pb-4 border-b border-gray-700 mb-4">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-full bg-karate-red flex items-center justify-center text-white text-xs font-bold">
+                AI
+              </div>
+              <div>
+                <span class="text-sm font-bold block" id="chat-agent-name">Karate Assistant Agent</span>
+                <span class="text-[10px] text-green-400" id="chat-agent-status">● 在線 (RAG 知識庫導向)</span>
+              </div>
+            </div>
+            <span class="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded" id="chat-demo-tag">Live Preview</span>
+          </div>
+
+          <!-- Chat messages body -->
+          <div class="space-y-4 text-xs">
+            <!-- User Question -->
+            <div class="flex justify-end">
+              <div class="bg-karate-red text-white p-3 rounded-xl rounded-tr-none max-w-[85%]" id="chat-q">
+                請問「觀空大 (Kanku-Dai)」第一招開手交叉仰望天空時，手臂的角度與重心應該如何調整？
+              </div>
+            </div>
+
+            <!-- AI Response -->
+            <div class="flex justify-start">
+              <div class="bg-gray-700 text-gray-200 p-3.5 rounded-xl rounded-tl-none max-w-[90%] space-y-2 border border-gray-600">
+                <p id="chat-a1">根據松濤館流典籍規範，起手式細節如下：</p>
+                <ol class="list-decimal list-inside space-y-1 text-gray-300" id="chat-a2">
+                  <li><strong>結雙手：</strong>雙手拇指與食指交疊形成三角形。</li>
+                  <li><strong>仰角：</strong>手臂延伸抬升至額頭前上方約 45 度角。</li>
+                  <li><strong>重心：</strong>保持結立 (Musubi-dachi) 重心垂直下沉，不可聳肩。</li>
+                </ol>
+                <div class="pt-2 text-[10px] text-gray-400 border-t border-gray-600 flex justify-between" id="chat-source">
+                  <span>引自：《空手道教範》/ 觀空大章節</span>
+                  <span class="text-red-400">信心度 98%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input placeholder -->
+          <div class="mt-4 pt-3 border-t border-gray-700 flex items-center gap-2">
+            <input type="text" disabled placeholder="輸入技術疑問..." id="chat-input-ph" class="bg-gray-900 border border-gray-700 text-gray-400 text-xs rounded-lg px-3 py-2 w-full cursor-not-allowed">
+            <button class="bg-karate-red px-3 py-2 rounded-lg text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+
+        <!-- Feature 2: Pose Estimation Preview -->
+        <div class="space-y-6">
+          <div class="bg-gray-800/90 border border-gray-700 rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-white flex items-center" id="pose-title">
+                <i class="fa-solid fa-vector-square text-karate-red mr-2"></i> OpenCV 關節角度動態偵測
+              </h3>
+              <span class="text-xs bg-red-900/50 text-red-300 border border-red-700 px-2 py-0.5 rounded" id="pose-tag">Phase 4 規劃</span>
+            </div>
+
+            <!-- Fake skeleton analysis canvas -->
+            <div class="aspect-video bg-black rounded-xl border border-gray-700 relative overflow-hidden flex items-center justify-center p-4">
+              <!-- Visual overlay simulation -->
+              <div class="text-center relative z-10 space-y-2">
+                <i class="fa-solid fa-person-running text-5xl text-red-500 animate-pulse"></i>
+                <div class="text-xs font-mono text-green-400">
+                  Elbow Angle: 124° [Optimum: 120°~125°]<br>
+                  Knee Angle: 92° (Zenkutsu-dachi)
+                </div>
+              </div>
+              <div class="absolute top-2 left-2 bg-black/70 text-[10px] text-gray-300 p-2 rounded font-mono">
+                FPS: 60 | Latency: 12ms<br>
+                Keypoints: 33 detected
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-4 leading-relaxed" id="pose-desc">
+              學員上傳前踢或 Kata 影片，系統自動標記關節 Keypoints，並比對標準師資軌跡，產生左右對稱性與重心偏移報告。
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== UPCOMING EVENTS & NEWS ==================== -->
+  <section id="events" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-bold text-karate-red uppercase tracking-widest block mb-1" id="events-subtitle">EVENTS & CERTIFICATIONS</span>
+          <h2 class="text-3xl font-black text-gray-900 tracking-tight" id="events-title">最新賽事與升段檢定</h2>
+        </div>
+        <a href="#" class="text-sm text-karate-red font-bold hover:underline mt-2 md:mt-0" id="events-more">查看全部行事曆 <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Event 1 -->
+        <div class="border border-gray-200 rounded-2xl p-6 hover:border-karate-red transition flex gap-4">
+          <div class="w-16 h-16 bg-red-50 text-karate-red rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+            <span class="text-xs font-bold uppercase" id="ev1-month">11月</span>
+            <span class="text-2xl font-black">15</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded" id="ev1-badge">升段審查</span>
+            <h4 class="text-lg font-extrabold text-gray-900 mt-1" id="ev1-title">2026 年度秋季全國空手道段級審查</h4>
+            <p class="text-xs text-gray-500 mt-1" id="ev1-loc"><i class="fa-solid fa-location-dot mr-1"></i> 台北市體育館 4 樓</p>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="border border-gray-200 rounded-2xl p-6 hover:border-karate-red transition flex gap-4">
+          <div class="w-16 h-16 bg-gray-100 text-gray-800 rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+            <span class="text-xs font-bold uppercase" id="ev2-month">12月</span>
+            <span class="text-2xl font-black">04</span>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold bg-red-100 text-karate-red px-2 py-0.5 rounded" id="ev2-badge">國際講習</span>
+            <h4 class="text-lg font-extrabold text-gray-900 mt-1" id="ev2-title">國際空手道形 (Kata) 技術講習會</h4>
+            <p class="text-xs text-gray-500 mt-1" id="ev2-loc"><i class="fa-solid fa-location-dot mr-1"></i> 日本東京 / 線上同步直播</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER & AI GOVERNANCE ==================== -->
+  <footer class="bg-gray-950 text-gray-400 text-xs py-12 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Col 1: Brand -->
+        <div class="space-y-3 md:col-span-1">
+          <div class="flex items-center space-x-2 text-white font-black text-lg">
+            <span class="w-7 h-7 bg-karate-red rounded flex items-center justify-center text-xs">空</span>
+            <span>KARATE.AI</span>
+          </div>
+          <p class="text-gray-500 leading-relaxed" id="ft-about">
+            跨國空手道數位訓練平台，整合傳統知識庫、會員進度追蹤與 AI 動作比對。
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h5 class="text-white font-bold text-sm mb-3" id="ft-head-links">快速連結</h5>
+          <ul class="space-y-2">
+            <li><a href="#knowledge" class="hover:text-white transition" id="ft-link-1">技術百科 (Kata)</a></li>
+            <li><a href="#daily" class="hover:text-white transition" id="ft-link-2">今日訓練菜單</a></li>
+            <li><a href="#ai-features" class="hover:text-white transition" id="ft-link-3">AI 助教問答</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Languages -->
+        <div>
+          <h5 class="text-white font-bold text-sm mb-3" id="ft-head-lang">語言 (Languages)</h5>
+          <ul class="space-y-2">
+            <li><button onclick="setLanguage('zh')" class="hover:text-white transition">繁體中文 (Traditional Chinese)</button></li>
+            <li><button onclick="setLanguage('en')" class="hover:text-white transition">English</button></li>
+            <li><button onclick="setLanguage('ja')" class="hover:text-white transition">日本語 (Japanese)</button></li>
+            <li><button onclick="setLanguage('ko')" class="hover:text-white transition">한국어 (Korean)</button></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: AI Governance Disclaimer -->
+        <div class="bg-gray-900 p-4 rounded-xl border border-gray-800">
+          <h5 class="text-white font-bold text-xs mb-2 flex items-center" id="ft-head-gov">
+            <i class="fa-solid fa-shield-halved text-karate-red mr-1.5"></i> AI 治理與內容聲明
+          </h5>
+          <p class="text-[11px] text-gray-500 leading-relaxed" id="ft-gov-text">
+            本平台 AI 建議與動作分析僅供輔助參考，無法替代專業空手道教練之實體指導。所有技術典籍皆經雙重勘誤機制維護。
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-gray-900 flex flex-col sm:flex-row items-center justify-between text-gray-600 text-[11px]">
+        <p id="ft-copy">© 2026 Karate Digital Training Platform. All rights reserved.</p>
+        <div class="flex space-x-4 mt-2 sm:mt-0">
+          <a href="#" class="hover:text-gray-400" id="ft-privacy">隱私權政策</a>
+          <a href="#" class="hover:text-gray-400" id="ft-terms">服務條款</a>
+          <a href="#" class="hover:text-gray-400" id="ft-audit">AI 審查規範</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT I18N DICTIONARY ==================== -->
+  <script>
+    const i18nData = {
+      zh: {
+        navSubtitle: "數位訓練與知識平台",
+        navHome: "首頁",
+        navDaily: "今日訓練",
+        navKnowledge: "技術百科",
+        navAi: "AI 智慧分析",
+        navEvents: "最新賽事",
+
+        heroTag: "Karate Digital Training & Knowledge Platform",
+        heroTitle: "傳統武道精神 <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400'>融入現代 AI 智慧訓練</span>",
+        heroDesc: "彙整中、英、日、韓四國空手道知識庫，結合結構化型 (Kata) 與組手 (Kumite) 解析、訓練日誌與 OpenCV 動態姿勢比對，為道館與學員打造全方位訓練生態。",
+        heroCtaKnowledge: "探索技術資料庫",
+        heroCtaAi: "體驗 AI 助教預覽",
+        statKata: "精選 Kata 典藏",
+        statI18n: "中/英/日/韓 多語系",
+        statPose: "姿勢角度估算",
+
+        heroCardBadge: "熱門典藏",
+        heroCardTitle: "觀空大 (Kanku-Dai)",
+        heroCardSub: "松濤館流 核心代表型",
+        heroCardBtn: "檢視技術細節",
+        heroCardFocus: "關鍵要點：視線仰望天際 (開手交叉)",
+
+        dailySubtitle: "DAILY TRAINING DASHBOARD",
+        dailyTitle: "今日訓練與焦點項目",
+        dailyDateInfo: "每日零時自動切換核心推薦與訓練講習倒數",
+
+        card1Badge: "今日精選技術",
+        card1Title: "前踢 (Mae-geri)",
+        card1Desc: "提膝、伸展、迅速收膝三階段動作分解。強調膝關節高度與軸足重心固定。",
+        card1Diff: "難易度：初級~中級",
+        card1Link: "詳情",
+
+        card2Badge: "本週重點型",
+        card2Title: "平安初段 (Heian Shodan)",
+        card2Desc: "基礎前屈立與下段掃技巧。重點著重於轉身時的步幅寬度與重心平衡不浮動。",
+        card2Belt: "推薦腰帶：9級 (黃帶)",
+        card2Link: "步驟分解",
+
+        card3Badge: "賽事倒數",
+        card3Title: "世界空手道錦標賽",
+        card3Sub: "World Karate Championship 2026",
+        cdDays: "天",
+        cdHours: "小時",
+        cdMins: "分鐘",
+        card3Loc: "日本東京武道館",
+        card3Reg: "賽事規程",
+
+        kbSubtitle: "STRUCTURED KNOWLEDGE BASE",
+        kbTitle: "結構化空手道技術百科",
+        kbDesc: "將空手道技術結構化拆解：涵蓋名稱對照、難易度、動作關鍵要點、常見錯誤與影音參考。",
+        tabAll: "全部分類",
+        tabKihon: "基本技 (Kihon)",
+        tabKata: "型 (Kata)",
+        tabKumite: "組手 (Kumite)",
+        tabBelt: "段級制度 (Belt)",
+
+        item1Belt: "黑帶 (1st Dan)",
+        item1Diff: "高階 Kata",
+        item1Title: "觀空大 (Kanku-Dai)",
+        item1Sub: "かんくうだい / 觀空大",
+        item1Desc: "松濤館流經典大型 Kata，共有 65 個動作。動作始於雙手抬至額前形成三角形觀看天空，象徵與天際合一。",
+        item1KeyHead: "動作關鍵要點：",
+        item1Key1: "雙手仰望天空時視線聚焦於開手三角形中心",
+        item1Key2: "跳躍旋轉 360 度時著地重心必須維持前屈立",
+        item1ErrHead: "常見錯誤：",
+        item1ErrText: "轉身時軸足滑動導致角度不精準、手刀防守 (Shuto-uke) 肘部過度張開。",
+        item1Cat: "型 Kata",
+        item1Btn: "檢視詳細步驟",
+
+        item2Belt: "黃帶 (9th Kyu)",
+        item2Diff: "初階 Kata",
+        item2Title: "平安初段 (Heian Shodan)",
+        item2Sub: "へいあんしょだん / 平安初段",
+        item2Desc: "入門必修型，訓練基本步法（前屈立）與下段掃防守、追突（Oi-zuki）配合，建立穩固的基礎。",
+        item2KeyHead: "動作關鍵要點：",
+        item2Key1: "前屈立步幅保持腳長兩倍，後腳尖外展45度",
+        item2Key2: "出拳與步法著地瞬間必須一致（極限發力）",
+        item2ErrHead: "常見錯誤：",
+        item2ErrText: "轉身時兩腳軌跡在一條直線上導致身體搖晃。",
+        item2Cat: "型 Kata",
+        item2Btn: "檢視詳細步驟",
+
+        item3Belt: "全級位通用",
+        item3Diff: "基本技 / 組手",
+        item3Title: "逆突 (Gyaku-zuki)",
+        item3Sub: "ぎゃくづき / 反手直拳",
+        item3Desc: "空手道比賽得分率最高的組手攻擊技術。利用後腳蹬地、腰部快速旋轉將力量傳導至前拳。",
+        item3KeyHead: "動作關鍵要點：",
+        item3Key1: "髖關節 (Hip rotation) 爆發力旋轉驅動",
+        item3Key2: "打擊後迅速殘心 (Zanshin) 撤回收拳",
+        item3ErrHead: "常見錯誤：",
+        item3ErrText: "出拳時前膝向內扣、肩部抬高未沉肩。",
+        item3Cat: "基本技 / 組手",
+        item3Btn: "檢視詳細步驟",
+
+        aiSubtitle: "AI-POWERED KARATE TRAINING",
+        aiTitle: "前瞻 AI 智慧教練與姿勢比對",
+        aiDesc: "結合大語言模型與 MediaPipe / OpenCV 關節角度辨識，提供精準的技術問答與視覺化報告。",
+        chatAgentName: "Karate Assistant Agent",
+        chatAgentStatus: "● 在線 (RAG 知識庫導向)",
+        chatDemoTag: "Live Preview",
+        chatQ: "請問「觀空大 (Kanku-Dai)」第一招開手交叉仰望天空時，手臂的角度與重心應該如何調整？",
+        chatA1: "根據松濤館流典籍規範，起手式細節如下：",
+        chatA2_1: "結雙手：雙手拇指與食指交疊形成三角形。",
+        chatA2_2: "仰角：手臂延伸抬升至額頭前上方約 45 度角。",
+        chatA2_3: "重心：保持結立 (Musubi-dachi) 重心垂直下沉，不可聳肩。",
+        chatSource: "引自：《空手道教範》/ 觀空大章節",
+        chatInputPh: "輸入技術疑問...",
+
+        poseTitle: "OpenCV 關節角度動態偵測",
+        poseTag: "Phase 4 規劃",
+        poseDesc: "學員上傳前踢或 Kata 影片，系統自動標記關節 Keypoints，並比對標準師資軌跡，產生左右對稱性與重心偏移報告。",
+
+        eventsSubtitle: "EVENTS & CERTIFICATIONS",
+        eventsTitle: "最新賽事與升段檢定",
+        eventsMore: "查看全部行事曆",
+        ev1Month: "11月",
+        ev1Badge: "升段審查",
+        ev1Title: "2026 年度秋季全國空手道段級審查",
+        ev1Loc: "台北市體育館 4 樓",
+        ev2Month: "12月",
+        ev2Badge: "國際講習",
+        ev2Title: "國際空手道形 (Kata) 技術講習會",
+        ev2Loc: "日本東京 / 線上同步直播",
+
+        ftAbout: "跨國空手道數位訓練平台，整合傳統知識庫、會員進度追蹤與 AI 動作比對。",
+        ftHeadLinks: "快速連結",
+        ftLink1: "技術百科 (Kata)",
+        ftLink2: "今日訓練菜單",
+        ftLink3: "AI 助教問答",
+        ftHeadLang: "語言 (Languages)",
+        ftHeadGov: "AI 治理與內容聲明",
+        ftGovText: "本平台 AI 建議與動作分析僅供輔助參考，無法替代專業空手道教練之實體指導。所有技術典籍皆經雙重勘誤機制維護。",
+        ftCopy: "© 2026 Karate Digital Training Platform. All rights reserved.",
+        ftPrivacy: "隱私權政策",
+        ftTerms: "服務條款",
+        ftAudit: "AI 審查規範"
+      },
+
+      en: {
+        navSubtitle: "Digital Training Platform",
+        navHome: "Home",
+        navDaily: "Daily Focus",
+        navKnowledge: "Knowledge Base",
+        navAi: "AI Vision",
+        navEvents: "Events",
+
+        heroTag: "Karate Digital Training & Knowledge Platform",
+        heroTitle: "Traditional Martial Spirit <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400'>Powered by Modern AI Training</span>",
+        heroDesc: "A multi-lingual platform integrating Shotokan Karate knowledge base (ZH/EN/JA/KO), structured Kata & Kumite analysis, training logs, and OpenCV pose estimation for dojos worldwide.",
+        heroCtaKnowledge: "Explore Knowledge Base",
+        heroCtaAi: "Try AI Assistant Demo",
+        statKata: "Curated Kata Library",
+        statI18n: "4 Languages (i18n)",
+        statPose: "Pose Estimation",
+
+        heroCardBadge: "FEATURED KATA",
+        heroCardTitle: "Kanku-Dai (観空大)",
+        heroCardSub: "Core Shotokan Master Kata",
+        heroCardBtn: "View Technique Details",
+        heroCardFocus: "Key Focus: Looking upward through open-hand triangle",
+
+        dailySubtitle: "DAILY TRAINING DASHBOARD",
+        dailyTitle: "Today's Focus & Training Highlights",
+        dailyDateInfo: "Auto-updates daily with curated focus techniques and tournament countdowns",
+
+        card1Badge: "Technique of the Day",
+        card1Title: "Mae-geri (Front Snap Kick)",
+        card1Desc: "Three-phase breakdown: Knee chamber, extension, and rapid recoil. Focus on standing leg balance.",
+        card1Diff: "Level: Beginner ~ Intermediate",
+        card1Link: "Details",
+
+        card2Badge: "Weekly Focus Kata",
+        card2Title: "Heian Shodan (平安初段)",
+        card2Desc: "Basic stances (Zenkutsu-dachi) and low block techniques. Emphasis on stance width during turns.",
+        card2Belt: "Recommended: 9th Kyu (Yellow Belt)",
+        card2Link: "Breakdown",
+
+        card3Badge: "Tournament Countdown",
+        card3Title: "World Karate Championship",
+        card3Sub: "World Karate Championship 2026",
+        cdDays: "DAYS",
+        cdHours: "HOURS",
+        cdMins: "MINS",
+        card3Loc: "Nippon Budokan, Tokyo, Japan",
+        card3Reg: "Regulation",
+
+        kbSubtitle: "STRUCTURED KNOWLEDGE BASE",
+        kbTitle: "Structured Karate Knowledge Base",
+        kbDesc: "Structured technical documentation: Multilingual naming, difficulty, key execution points, common errors, and video reference.",
+        tabAll: "All Categories",
+        tabKihon: "Kihon (Basics)",
+        tabKata: "Kata (Forms)",
+        tabKumite: "Kumite (Sparring)",
+        tabBelt: "Belt System",
+
+        item1Belt: "1st Dan (Black Belt)",
+        item1Diff: "Advanced Kata",
+        item1Title: "Kanku-Dai (観空大)",
+        item1Sub: "Kanku-Dai / Viewing the Sky",
+        item1Desc: "Classic Shotokan master Kata with 65 movements. Begins with hands raised creating a triangle to view the sky, symbolizing unity with the heavens.",
+        item1KeyHead: "Key Execution Points:",
+        item1Key1: "Focus eyes through the open-hand triangle raised above forehead.",
+        item1Key2: "Land firmly in Zenkutsu-dachi after the 360-degree jump turn.",
+        item1ErrHead: "Common Errors:",
+        item1ErrText: "Sliding pivot foot on turns causing imprecise angles; flaring elbows in Shuto-uke.",
+        item1Cat: "Kata (Form)",
+        item1Btn: "View Steps",
+
+        item2Belt: "9th Kyu (Yellow)",
+        item2Diff: "Beginner Kata",
+        item2Title: "Heian Shodan (平安初段)",
+        item2Sub: "Heian Shodan / Peaceful Mind One",
+        item2Desc: "Essential foundational Kata for learning Zenkutsu-dachi stance, Gedan-barai low block, and Oi-zuki lunge punch.",
+        item2KeyHead: "Key Execution Points:",
+        item2Key1: "Maintain stance width equal to two shoulder-widths, rear toe angled at 45°.",
+        item2Key2: "Punch impact must coincide exactly with foot landing.",
+        item2ErrHead: "Common Errors:",
+        item2ErrText: "Feet crossing on a narrow line during turns causing loss of balance.",
+        item2Cat: "Kata (Form)",
+        item2Btn: "View Steps",
+
+        item3Belt: "All Levels",
+        item3Diff: "Kihon / Kumite",
+        item3Title: "Gyaku-zuki (逆突)",
+        item3Sub: "Gyaku-zuki / Reverse Punch",
+        item3Desc: "The highest scoring punch in competition kumite. Power generated from rear leg drive and explosive hip rotation.",
+        item3KeyHead: "Key Execution Points:",
+        item3Key1: "Explosive drive from hip rotation (Hamma).",
+        item3Key2: "Instant snap-back (Hikite) maintaining Zanshin awareness.",
+        item3ErrHead: "Common Errors:",
+        item3ErrText: "Buckling front knee inward during punch; raised shoulder.",
+        item3Cat: "Kihon / Kumite",
+        item3Btn: "View Steps",
+
+        aiSubtitle: "AI-POWERED KARATE TRAINING",
+        aiTitle: "AI Coaching & Pose Estimation Preview",
+        aiDesc: "Combining LLM RAG knowledge retrieval with MediaPipe / OpenCV joint angle detection for precise martial analysis.",
+        chatAgentName: "Karate Assistant Agent",
+        chatAgentStatus: "● Online (RAG Knowledge-Guided)",
+        chatDemoTag: "Live Preview",
+        chatQ: "How should arm angle and center of gravity be adjusted in the opening move of Kanku-Dai when looking up at the sky?",
+        chatA1: "According to Shotokan technical standards, the opening details are:",
+        chatA2_1: "Hand position: Overlap thumbs and index fingers to form a triangle.",
+        chatA2_2: "Angle: Raise arms to 45 degrees above forehead looking through triangle.",
+        chatA2_3: "Stance: Maintain lower center of gravity in Musubi-dachi without shrugging shoulders.",
+        chatSource: "Source: Karate-do Kyohan / Kanku-Dai Chapter",
+        chatInputPh: "Ask a technical question...",
+
+        poseTitle: "OpenCV Joint Angle Detection",
+        poseTag: "Phase 4 Feature",
+        poseDesc: "Upload your kick or Kata video. The system automatically plots joint keypoints, comparing trajectory with master benchmarks.",
+
+        eventsSubtitle: "EVENTS & CERTIFICATIONS",
+        eventsTitle: "Upcoming Tournaments & Dan Grading",
+        eventsMore: "View Full Calendar",
+        ev1Month: "NOV",
+        ev1Badge: "Grading",
+        ev1Title: "2026 Autumn National Dan Examination",
+        ev1Loc: "Taipei Gymnasium 4F",
+        ev2Month: "DEC",
+        ev2Badge: "Seminar",
+        ev2Title: "International Karate Kata Master Seminar",
+        ev2Loc: "Tokyo, Japan / Online Live Stream",
+
+        ftAbout: "Cross-border Karate digital platform integrating knowledge base, training logs, and AI movement analysis.",
+        ftHeadLinks: "Quick Links",
+        ftLink1: "Knowledge Base (Kata)",
+        ftLink2: "Daily Training Plan",
+        ftLink3: "AI Assistant Q&A",
+        ftHeadLang: "Languages",
+        ftHeadGov: "AI Governance & Disclaimer",
+        ftGovText: "AI suggestions and pose analyses are for reference only and do not replace physical instruction by certified instructors.",
+        ftCopy: "© 2026 Karate Digital Training Platform. All rights reserved.",
+        ftPrivacy: "Privacy Policy",
+        ftTerms: "Terms of Service",
+        ftAudit: "AI Audit Charter"
+      },
+
+      ja: {
+        navSubtitle: "デジタル訓練・知識プラットフォーム",
+        navHome: "ホーム",
+        navDaily: "今日の訓練",
+        navKnowledge: "技術百科",
+        navAi: "AI 姿勢解析",
+        navEvents: "大会・審査",
+
+        heroTag: "Karate Digital Training & Knowledge Platform",
+        heroTitle: "伝統の武道精神 <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400'>現代AI技術で進化する稽古</span>",
+        heroDesc: "日本語・英語・中国語・韓国語に対応した空手道ナレッジベース。形（Kata）と組手（Kumite）の構造化解説、練習日誌、OpenCV動作解析を融合。",
+        heroCtaKnowledge: "技術データベースを見る",
+        heroCtaAi: "AIアシスタントを体験",
+        statKata: "厳選 形ライブラリ",
+        statI18n: "4言語完全対応",
+        statPose: "関節角度ビジョン解析",
+
+        heroCardBadge: "注目の形",
+        heroCardTitle: "観空大 (Kanku-Dai)",
+        heroCardSub: "松濤館流 代表的な大形",
+        heroCardBtn: "技術詳細を見る",
+        heroCardFocus: "極意：開手交叉で天を仰ぐ視線と集中",
+
+        dailySubtitle: "DAILY TRAINING DASHBOARD",
+        dailyTitle: "本日の稽古・注目項目",
+        dailyDateInfo: "毎日午前0時にオススメ技術と大会カウントダウンを更新",
+
+        card1Badge: "本日の精選技術",
+        card1Title: "前蹴り (Mae-geri)",
+        card1Desc: "膝の引き上げ・伸展・素早い抱え込みの3段階。軸足の安定と腰の溜めが重要。",
+        card1Diff: "難易度：初級〜中級",
+        card1Link: "詳細",
+
+        card2Badge: "今週の重点形",
+        card2Title: "平安初段 (Heian Shodan)",
+        card2Desc: "基本の前屈立ちと下段払い。転身時の足幅と腰の水平移動を意識。",
+        card2Belt: "推奨帯：9級 (黄帯)",
+        card2Link: "分解解説",
+
+        card3Badge: "大会カウントダウン",
+        card3Title: "世界空手道選手権大会",
+        card3Sub: "World Karate Championship 2026",
+        cdDays: "日",
+        cdHours: "時間",
+        cdMins: "分",
+        card3Loc: "日本東京・日本武道館",
+        card3Reg: "大会要項",
+
+        kbSubtitle: "STRUCTURED KNOWLEDGE BASE",
+        kbTitle: "構造化 空手道技術ナレッジベース",
+        kbDesc: "空手技術を構造化解析：名称対照、難易度、動作のポイント、誤りやすい点、動画解説を網羅。",
+        tabAll: "全カテゴリ",
+        tabKihon: "基本 (Kihon)",
+        tabKata: "形 (Kata)",
+        tabKumite: "組手 (Kumite)",
+        tabBelt: "段級制度 (Belt)",
+
+        item1Belt: "初段 (黒帯)",
+        item1Diff: "高段者形",
+        item1Title: "観空大 (Kanku-Dai)",
+        item1Sub: "かんくうだい / 観空大",
+        item1Desc: "松濤館流を代表する65挙動の大形。両手を顔の前に掲げ天を仰ぐ挙動で始まり、空との一体を表す。",
+        item1KeyHead: "動作の極意・ポイント：",
+        item1Key1: "両手で三角形を作り、その中心から天を仰ぐ視線",
+        item1Key2: "360度跳躍回転後の着地で確実な前屈立ちを維持",
+        item1ErrHead: "よくある間違い：",
+        item1ErrText: "回転時に軸足が滑り角度が不正確になる点、手刀受けの脇が開く点。",
+        item1Cat: "形 (Kata)",
+        item1Btn: "手順詳細を見る",
+
+        item2Belt: "9級 (黄帯)",
+        item2Diff: "初級形",
+        item2Title: "平安初段 (Heian Shodan)",
+        item2Sub: "へいあんしょだん / 平安初段",
+        item2Desc: "前屈立ち、下段払い、追い突きの基本を磨く必須の基礎形。",
+        item2KeyHead: "動作の極意・ポイント：",
+        item2Key1: "前屈立ちは二足分の幅、後足先は45度外側",
+        item2Key2: "突きの極めと足の着地を完全に一致させる",
+        item2ErrHead: "よくある間違い：",
+        item2ErrText: "転身時に両足が一直線上に重なりバランスを崩す。",
+        item2Cat: "形 (Kata)",
+        item2Btn: "手順詳細を見る",
+
+        item3Belt: "全級位共通",
+        item3Diff: "基本 / 組手",
+        item3Title: "逆突き (Gyaku-zuki)",
+        item3Sub: "ぎゃくづき / 逆突き",
+        item3Desc: "組手競技で最も得点率の高い攻撃技術。後足の蹴りと腰の鋭い回転力を伝達。",
+        item3KeyHead: "動作の極意・ポイント：",
+        item3Key1: "腰（股関節）の爆発的な切れで突き出す",
+        item3Key2: "打突後の素早い引き手と残心の保持",
+        item3ErrHead: "よくある間違い：",
+        item3ErrText: "突き出し時に前膝が内側に入り、肩が浮く現象。",
+        item3Cat: "基本 / 組手",
+        item3Btn: "手順詳細を見る",
+
+        aiSubtitle: "AI-POWERED KARATE TRAINING",
+        aiTitle: "先端AIコーチ & 姿勢角度比較",
+        aiDesc: "LLM RAG技術による質疑応答とMediaPipe関節角度判定で、客観的な技術分析を提供。",
+        chatAgentName: "Karate Assistant Agent",
+        chatAgentStatus: "● オンライン (RAGナレッジ連携)",
+        chatDemoTag: "Live Preview",
+        chatQ: "観空大の冒頭で両手を交差して天を仰ぐ際、腕の角度と重心はどう調整すべきですか？",
+        chatA1: "松濤館流の技術規範に基づく解説：",
+        chatA2_1: "手型：両手の親指と人差し指を重ねて三角形を作ります。",
+        chatA2_2: "角度：額の前上方約45度に腕を伸ばし上げます。",
+        chatA2_3: "重心：結び立ちのまま重心を垂直に沈め、肩を上げないようにします。",
+        chatSource: "出典：『空手道教範』観空大の章",
+        chatInputPh: "技術的な質問を入力...",
+
+        poseTitle: "OpenCV 関節角度リアルタイム検出",
+        poseTag: "Phase 4 開発予定",
+        poseDesc: "動画をアップロードするとAIが骨格Keypointを自動検出。模範演武との軌道・姿勢比較レポートを生成。",
+
+        eventsSubtitle: "EVENTS & CERTIFICATIONS",
+        eventsTitle: "最新の大会・昇段審査日程",
+        eventsMore: "カレンダー全表示",
+        ev1Month: "11月",
+        ev1Badge: "昇段審査",
+        ev1Title: "2026年度 秋季全国空手道段級審査会",
+        ev1Loc: "台北市体育館 4階",
+        ev2Month: "12月",
+        ev2Badge: "国際講習会",
+        ev2Title: "国際空手道 形(Kata) 技術指導セミナー",
+        ev2Loc: "東京・日本武道館 / オンライン同時配信",
+
+        ftAbout: "伝統の空手道ナレッジベース、稽古記録、AI動作解析を融合したグローバルプラットフォーム。",
+        ftHeadLinks: "クイックリンク",
+        ftLink1: "技術百科 (形)",
+        ftLink2: "今日の稽古メニュー",
+        ftLink3: "AIアシスタントQ&A",
+        ftHeadLang: "言語 (Languages)",
+        ftHeadGov: "AIガバナンス・免責事項",
+        ftGovText: "当プラットフォームのAI提案・姿勢解析は補助的な参考情報であり、指導員の直接指導に代わるものではありません。",
+        ftCopy: "© 2026 Karate Digital Training Platform. All rights reserved.",
+        ftPrivacy: "プライバシーポリシー",
+        ftTerms: "利用規約",
+        ftAudit: "AI倫理憲章"
+      },
+
+      ko: {
+        navSubtitle: "디지털 훈련 및 지식 플랫폼",
+        navHome: "홈",
+        navDaily: "오늘의 훈련",
+        navKnowledge: "기술 백과",
+        navAi: "AI 자세 분석",
+        navEvents: "대회·심사",
+
+        heroTag: "Karate Digital Training & Knowledge Platform",
+        heroTitle: "전통 무도 정신과 <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-amber-400'>현대 AI 지능형 훈련의 결합</span>",
+        heroDesc: "한국어·영어·중국어·일본어 4개국어 가라테 지식베이스. 카타(형)와 쿠미테(조수)의 구조화 분석, 훈련 일지 및 OpenCV 동작 분석 제공.",
+        heroCtaKnowledge: "기술 지식베이스 탐색",
+        heroCtaAi: "AI 어시스턴트 체험",
+        statKata: "엄선 카타 라이브러리",
+        statI18n: "4개국어 (i18n) 지원",
+        statPose: "관절 각도 포즈 분석",
+
+        heroCardBadge: "대표 카타",
+        heroCardTitle: "관공대 (Kanku-Dai)",
+        heroCardSub: "쇼토칸 유파 대표 카타",
+        heroCardBtn: "기술 상세 보기",
+        heroCardFocus: "핵심 요점: 손을 교차하여 하늘을 바라보는 시선",
+
+        dailySubtitle: "DAILY TRAINING DASHBOARD",
+        dailyTitle: "오늘의 훈련 및 핵심 항목",
+        dailyDateInfo: "매일 0시 추천 기술 및 대회 카운트다운 자동 업데이트",
+
+        card1Badge: "오늘의 추천 기술",
+        card1Title: "앞차기 (Mae-geri)",
+        card1Desc: "무릎 올리기, 접기/펴기, 빠른 회수 3단계 동작 분석. 중심축 유지 핵심.",
+        card1Diff: "난이도: 초급 ~ 중급",
+        card1Link: "상세보기",
+
+        card2Badge: "금주의 카타",
+        card2Title: "헤이안 쇼단 (Heian Shodan)",
+        card2Desc: "기초 전굴자세와 하단막기 기술. 회전 시 보폭과 균형 유지가 핵심.",
+        card2Belt: "추천 띠: 9급 (노란띠)",
+        card2Link: "단계별 분석",
+
+        card3Badge: "대회 카운트다운",
+        card3Title: "세계 가라테 선수권 대회",
+        card3Sub: "World Karate Championship 2026",
+        cdDays: "일",
+        cdHours: "시간",
+        cdMins: "분",
+        card3Loc: "일본 도쿄 부도칸",
+        card3Reg: "대회 요강",
+
+        kbSubtitle: "STRUCTURED KNOWLEDGE BASE",
+        kbTitle: "구조화 가라테 기술 백과",
+        kbDesc: "가라테 기술의 구조화 분석: 다국어 명칭, 난이도, 동작 핵심 요점, 자주 하는 실수, 영상 참고자료 제공.",
+        tabAll: "전체 분류",
+        tabKihon: "기본기 (Kihon)",
+        tabKata: "카타 (Kata/형)",
+        tabKumite: "쿠미테 (Kumite/조수)",
+        tabBelt: "단급 제도 (Belt)",
+
+        item1Belt: "1단 (검은띠)",
+        item1Diff: "상급자 카타",
+        item1Title: "관공대 (Kanku-Dai)",
+        item1Sub: "かんくうだい / 관공대",
+        item1Desc: "쇼토칸을 대표하는 65개 동작의 대형 카타. 두 손을 이마 앞으로 올려 삼각형을 만들어 하늘을 바라보는 시작 동작이 특징.",
+        item1KeyHead: "동작 핵심 요점:",
+        item1Key1: "두 손으로 만든 삼각형 중심을 통해 하늘을 응시",
+        item1Key2: "360도 회전 점프 후 착지 시 전굴자세를 확실히 유지",
+        item1ErrHead: "자주 하는 실수:",
+        item1ErrText: "회전 시 회전축 발이 미끄러져 각도가 흐트러지는 현상.",
+        item1Cat: "카타 (Kata)",
+        item1Btn: "단계별 상세보기",
+
+        item2Belt: "9급 (노란띠)",
+        item2Diff: "초급 카타",
+        item2Title: "헤이안 쇼단 (Heian Shodan)",
+        item2Sub: "へいあんしょだん / 헤이안 쇼단",
+        item2Desc: "기본 전굴자세, 하단막기, 지르기의 기초를 익히는 필수 카타.",
+        item2KeyHead: "동작 핵심 요점:",
+        item2Key1: "전굴자세 보폭은 발 크기의 2배 유지",
+        item2Key2: "지르기 충격과 발 착지 순간이 완전히 일치해야 함",
+        item2ErrHead: "자주 하는 실수:",
+        item2ErrText: "턴할 때 양발이 일직선상에 겹쳐 균형을 잃는 현상.",
+        item2Cat: "카타 (Kata)",
+        item2Btn: "단계별 상세보기",
+
+        item3Belt: "전 급수 공통",
+        item3Diff: "기본기 / 쿠미테",
+        item3Title: "반대 지르기 (Gyaku-zuki)",
+        item3Sub: "ぎゃくづき / 역지르기",
+        item3Desc: "쿠미테 경기에서 가장 득점률이 높은 공격 기술. 뒷발의 차는 힘과 허리 회전력 전달.",
+        item3KeyHead: "동작 핵심 요점:",
+        item3Key1: "골반 회전의 폭발적인 힘으로 지르기",
+        item3Key2: "타격 후 즉각적인 당기는 손(Hikite)과 잔신 유지",
+        item3ErrHead: "자주 하는 실수:",
+        item3ErrText: "지지를 하는 무릎이 안쪽으로 굽혀지거나 어깨가 들리는 현상.",
+        item3Cat: "기본기 / 쿠미테",
+        item3Btn: "단계별 상세보기",
+
+        aiSubtitle: "AI-POWERED KARATE TRAINING",
+        aiTitle: "차세대 AI 코칭 및 자세 비교",
+        aiDesc: "LLM RAG 기술과 MediaPipe 관절 각도 감지를 통한 객관적 기술 답변 및 분석 리포트 제공.",
+        chatAgentName: "Karate Assistant Agent",
+        chatAgentStatus: "● 온라인 (RAG 지식 연동)",
+        chatDemoTag: "Live Preview",
+        chatQ: "관공대 카타 시작 시 두 손을 교차하여 하늘을 볼 때 팔 각도와 중심은 어떻게 잡아야 하나요?",
+        chatA1: "쇼토칸 기술 규정에 따른 답변입니다:",
+        chatA2_1: "손 모양: 양손 엄지와 검지를 겹쳐 삼각형을 만듭니다.",
+        chatA2_2: "각도: 이마 앞 상방 약 45도 방향으로 팔을 올려 바라봅니다.",
+        chatA2_3: "중심: 무스비다치 자세에서 중심을 수직으로 낮추고 어깨를 올리지 않습니다.",
+        chatSource: "출처: 《가라테도 교범》 관공대 편",
+        chatInputPh: "기술 관련 질문을 입력하세요...",
+
+        poseTitle: "OpenCV 관절 각도 실시간 감지",
+        poseTag: "Phase 4 개발 예정",
+        poseDesc: "동영상을 업로드하면 AI가 관절 Keypoint를 감지하여 모범 자세와의 궤적 및 대칭성 비교 리포트를 생성합니다.",
+
+        eventsSubtitle: "EVENTS & CERTIFICATIONS",
+        eventsTitle: "최신 대회 및 단급 심사 일정",
+        eventsMore: "전체 일정 보기",
+        ev1Month: "11월",
+        ev1Badge: "승단 심사",
+        ev1Title: "2026년도 추계 전국 가라테 단급 심사회",
+        ev1Loc: "타이베이 체육관 4층",
+        ev2Month: "12월",
+        ev2Badge: "국제 세미나",
+        ev2Title: "국제 가라테 카타(Kata) 기술 지도 세미나",
+        ev2Loc: "일본 도쿄 부도칸 / 온라인 라이브",
+
+        ftAbout: "전통 가라테 지식베이스, 훈련 일지, AI 동작 분석을 결합한 글로벌 플랫폼.",
+        ftHeadLinks: "빠른 링크",
+        ftLink1: "기술 백과 (카타)",
+        ftLink2: "오늘의 훈련 메뉴",
+        ftLink3: "AI 어시스턴트 Q&A",
+        ftHeadLang: "언어 (Languages)",
+        ftHeadGov: "AI 거버넌스 및 고지사항",
+        ftGovText: "본 플랫폼의 AI 제안 및 분석은 참고용이며, 정식 지도자의 직접적인 실기 지도를 대체할 수 없습니다.",
+        ftCopy: "© 2026 Karate Digital Training Platform. All rights reserved.",
+        ftPrivacy: "개인정보 처리방침",
+        ftTerms: "이용약관",
+        ftAudit: "AI 윤리 헌장"
+      }
+    };
+
+    let currentLang = 'zh';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const data = i18nData[lang];
+      if (!data) return;
+
+      // Update active button styling
+      ['zh', 'en', 'ja', 'ko'].forEach(l => {
+        const btn = document.getElementById(`btn-lang-${l}`);
+        if (l === lang) {
+          btn.className = "px-2.5 py-1.5 rounded-md transition duration-200 bg-white text-karate-red font-bold shadow-sm";
+        } else {
+          btn.className = "px-2.5 py-1.5 rounded-md transition duration-200 text-gray-600 hover:text-gray-900";
+        }
+      });
+
+      // Update Nav
+      document.getElementById('nav-subtitle').innerText = data.navSubtitle;
+      document.getElementById('nav-home').innerText = data.navHome;
+      document.getElementById('nav-daily').innerText = data.navDaily;
+      document.getElementById('nav-knowledge').innerText = data.navKnowledge;
+      document.getElementById('nav-ai').innerText = data.navAi;
+      document.getElementById('nav-events').innerText = data.navEvents;
+
+      document.getElementById('mnav-home').innerText = data.navHome;
+      document.getElementById('mnav-daily').innerText = data.navDaily;
+      document.getElementById('mnav-knowledge').innerText = data.navKnowledge;
+      document.getElementById('mnav-ai').innerText = data.navAi;
+      document.getElementById('mnav-events').innerText = data.navEvents;
+
+      // Update Hero
+      document.getElementById('hero-tag').innerText = data.heroTag;
+      document.getElementById('hero-title').innerHTML = data.heroTitle;
+      document.getElementById('hero-desc').innerText = data.heroDesc;
+      document.getElementById('hero-cta-knowledge').innerText = data.heroCtaKnowledge;
+      document.getElementById('hero-cta-ai').innerText = data.heroCtaAi;
+      document.getElementById('stat-kata').innerText = data.statKata;
+      document.getElementById('stat-i18n').innerText = data.statI18n;
+      document.getElementById('stat-pose').innerText = data.statPose;
+
+      document.getElementById('hero-card-badge').innerText = data.heroCardBadge;
+      document.getElementById('hero-card-title').innerText = data.heroCardTitle;
+      document.getElementById('hero-card-sub').innerText = data.heroCardSub;
+      document.getElementById('hero-card-btn').innerText = data.heroCardBtn;
+      document.getElementById('hero-card-focus').innerText = data.heroCardFocus;
+
+      // Update Daily
+      document.getElementById('daily-subtitle').innerText = data.dailySubtitle;
+      document.getElementById('daily-title').innerText = data.dailyTitle;
+      document.getElementById('daily-date-info').innerText = data.dailyDateInfo;
+
+      document.getElementById('card1-badge').innerText = data.card1Badge;
+      document.getElementById('card1-title').innerText = data.card1Title;
+      document.getElementById('card1-desc').innerText = data.card1Desc;
+      document.getElementById('card1-diff').innerText = data.card1Diff;
+      document.getElementById('card1-link').innerHTML = `${data.card1Link} <i class="fa-solid fa-arrow-right ml-1"></i>`;
+
+      document.getElementById('card2-badge').innerText = data.card2Badge;
+      document.getElementById('card2-title').innerText = data.card2Title;
+      document.getElementById('card2-desc').innerText = data.card2Desc;
+      document.getElementById('card2-belt').innerText = data.card2Belt;
+      document.getElementById('card2-link').innerHTML = `${data.card2Link} <i class="fa-solid fa-arrow-right ml-1"></i>`;
+
+      document.getElementById('card3-badge').innerText = data.card3Badge;
+      document.getElementById('card3-title').innerText = data.card3Title;
+      document.getElementById('card3-sub').innerText = data.card3Sub;
+      document.getElementById('cd-days').innerText = data.cdDays;
+      document.getElementById('cd-hours').innerText = data.cdHours;
+      document.getElementById('cd-mins').innerText = data.cdMins;
+      document.getElementById('card3-loc').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${data.card3Loc}`;
+      document.getElementById('card3-reg').innerText = data.card3Reg;
+
+      // Update Knowledge Base
+      document.getElementById('kb-subtitle').innerText = data.kbSubtitle;
+      document.getElementById('kb-title').innerText = data.kbTitle;
+      document.getElementById('kb-desc').innerText = data.kbDesc;
+
+      document.getElementById('tab-all').innerText = data.tabAll;
+      document.getElementById('tab-kihon').innerText = data.tabKihon;
+      document.getElementById('tab-kata').innerText = data.tabKata;
+      document.getElementById('tab-kumite').innerText = data.tabKumite;
+      document.getElementById('tab-belt').innerText = data.tabBelt;
+
+      // Item 1
+      document.getElementById('item1-belt').innerText = data.item1Belt;
+      document.getElementById('item1-diff').innerText = data.item1Diff;
+      document.getElementById('item1-title').innerText = data.item1Title;
+      document.getElementById('item1-sub').innerText = data.item1Sub;
+      document.getElementById('item1-desc').innerText = data.item1Desc;
+      document.getElementById('item1-key-head').innerText = data.item1KeyHead;
+      document.getElementById('item1-key-list').innerHTML = `<li>${data.item1Key1}</li><li>${data.item1Key2}</li>`;
+      document.getElementById('item1-err-head').innerText = data.item1ErrHead;
+      document.getElementById('item1-err-text').innerText = data.item1ErrText;
+      document.getElementById('item1-cat').innerHTML = `<i class="fa-solid fa-shapes mr-1"></i> ${data.item1Cat}`;
+      document.getElementById('item1-btn').innerHTML = `${data.item1Btn} <i class="fa-solid fa-chevron-right text-[10px]"></i>`;
+
+      // Item 2
+      document.getElementById('item2-belt').innerText = data.item2Belt;
+      document.getElementById('item2-diff').innerText = data.item2Diff;
+      document.getElementById('item2-title').innerText = data.item2Title;
+      document.getElementById('item2-sub').innerText = data.item2Sub;
+      document.getElementById('item2-desc').innerText = data.item2Desc;
+      document.getElementById('item2-key-head').innerText = data.item2KeyHead;
+      document.getElementById('item2-key-list').innerHTML = `<li>${data.item2Key1}</li><li>${data.item2Key2}</li>`;
+      document.getElementById('item2-err-head').innerText = data.item2ErrHead;
+      document.getElementById('item2-err-text').innerText = data.item2ErrText;
+      document.getElementById('item2-cat').innerHTML = `<i class="fa-solid fa-shapes mr-1"></i> ${data.item2Cat}`;
+      document.getElementById('item2-btn').innerHTML = `${data.item2Btn} <i class="fa-solid fa-chevron-right text-[10px]"></i>`;
+
+      // Item 3
+      document.getElementById('item3-belt').innerText = data.item3Belt;
+      document.getElementById('item3-diff').innerText = data.item3Diff;
+      document.getElementById('item3-title').innerText = data.item3Title;
+      document.getElementById('item3-sub').innerText = data.item3Sub;
+      document.getElementById('item3-desc').innerText = data.item3Desc;
+      document.getElementById('item3-key-head').innerText = data.item3KeyHead;
+      document.getElementById('item3-key-list').innerHTML = `<li>${data.item3Key1}</li><li>${data.item3Key2}</li>`;
+      document.getElementById('item3-err-head').innerText = data.item3ErrHead;
+      document.getElementById('item3-err-text').innerText = data.item3ErrText;
+      document.getElementById('item3-cat').innerHTML = `<i class="fa-solid fa-hand-fist mr-1"></i> ${data.item3Cat}`;
+      document.getElementById('item3-btn').innerHTML = `${data.item3Btn} <i class="fa-solid fa-chevron-right text-[10px]"></i>`;
+
+      // Update AI Section
+      document.getElementById('ai-subtitle').innerText = data.aiSubtitle;
+      document.getElementById('ai-title').innerText = data.aiTitle;
+      document.getElementById('ai-desc').innerText = data.aiDesc;
+      document.getElementById('chat-agent-name').innerText = data.chatAgentName;
+      document.getElementById('chat-agent-status').innerText = data.chatAgentStatus;
+      document.getElementById('chat-demo-tag').innerText = data.chatDemoTag;
+      document.getElementById('chat-q').innerText = data.chatQ;
+      document.getElementById('chat-a1').innerText = data.chatA1;
+      document.getElementById('chat-a2').innerHTML = `<li>${data.chatA2_1}</li><li>${data.chatA2_2}</li><li>${data.chatA2_3}</li>`;
+      document.getElementById('chat-source').innerHTML = `<span>${data.chatSource}</span><span class="text-red-400">98% Match</span>`;
+      document.getElementById('chat-input-ph').placeholder = data.chatInputPh;
+
+      document.getElementById('pose-title').innerHTML = `<i class="fa-solid fa-vector-square text-karate-red mr-2"></i> ${data.poseTitle}`;
+      document.getElementById('pose-tag').innerText = data.poseTag;
+      document.getElementById('pose-desc').innerText = data.poseDesc;
+
+      // Events
+      document.getElementById('events-subtitle').innerText = data.eventsSubtitle;
+      document.getElementById('events-title').innerText = data.eventsTitle;
+      document.getElementById('events-more').innerHTML = `${data.eventsMore} <i class="fa-solid fa-arrow-right ml-1"></i>`;
+      document.getElementById('ev1-month').innerText = data.ev1Month;
+      document.getElementById('ev1-badge').innerText = data.ev1Badge;
+      document.getElementById('ev1-title').innerText = data.ev1Title;
+      document.getElementById('ev1-loc').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${data.ev1Loc}`;
+      document.getElementById('ev2-month').innerText = data.ev2Month;
+      document.getElementById('ev2-badge').innerText = data.ev2Badge;
+      document.getElementById('ev2-title').innerText = data.ev2Title;
+      document.getElementById('ev2-loc').innerHTML = `<i class="fa-solid fa-location-dot mr-1"></i> ${data.ev2Loc}`;
+
+      // Footer
+      document.getElementById('ft-about').innerText = data.ftAbout;
+      document.getElementById('ft-head-links').innerText = data.ftHeadLinks;
+      document.getElementById('ft-link-1').innerText = data.ftLink1;
+      document.getElementById('ft-link-2').innerText = data.ftLink2;
+      document.getElementById('ft-link-3').innerText = data.ftLink3;
+      document.getElementById('ft-head-lang').innerText = data.ftHeadLang;
+      document.getElementById('ft-head-gov').innerHTML = `<i class="fa-solid fa-shield-halved text-karate-red mr-1.5"></i> ${data.ftHeadGov}`;
+      document.getElementById('ft-gov-text').innerText = data.ftGovText;
+      document.getElementById('ft-copy').innerText = data.ftCopy;
+      document.getElementById('ft-privacy').innerText = data.ftPrivacy;
+      document.getElementById('ft-terms').innerText = data.ftTerms;
+      document.getElementById('ft-audit').innerText = data.ftAudit;
+    }
+
+    // Filter Knowledge Base Cards
+    function filterKb(category) {
+      const cards = document.querySelectorAll('.kb-card');
+      const tabs = ['all', 'kihon', 'kata', 'kumite', 'belt'];
+
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === category) {
+          btn.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-karate-red text-white shadow-sm transition";
+        } else {
+          btn.className = "px-5 py-2.5 rounded-xl font-bold text-sm bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 transition";
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.classList.contains(category)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Initialize default language
+    window.onload = function() {
+      setLanguage('zh');
+    };
+  </script>
+</body>
+</html>
