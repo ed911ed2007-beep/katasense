@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
 const nav = [
-  ["首頁", "/"], ["知識庫", "/knowledge"], ["觀察指標", "/criteria"], ["規則來源", "/rules"], ["Kata", "/kata"], ["儀表板", "/dashboard"], ["登入", "/login"]
+  ["首頁", "/"], ["知識庫", "/knowledge"], ["觀察指標", "/criteria"], ["規則來源", "/rules"], ["Kata", "/kata"], ["Podcast", "/podcast"], ["儀表板", "/dashboard"], ["登入", "/login"]
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
