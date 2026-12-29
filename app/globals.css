@@ -16,3 +16,16 @@
 
 .prototype-form textarea:focus-visible { outline: 3px solid #edb13b; outline-offset: 3px; }
 .narrow h1 { overflow-wrap: anywhere; }
+
+/* Language toggle (繁中 / EN) */
+.lang-toggle{display:inline-flex;align-items:center;gap:2px;border-radius:8px;padding:3px;white-space:nowrap;font-size:11px;font-weight:800}
+.lang-toggle button{border:0;background:transparent;cursor:pointer;font:inherit;color:inherit;padding:6px 9px;border-radius:6px;line-height:1.2;min-height:32px}
+.lang-toggle--home{background:#f3f4f6;border:1px solid #e5e7eb;color:#6b7280}
+.lang-toggle--home button[aria-pressed="true"]{background:#dc2626;color:#fff}
+.lang-toggle--home button:not([aria-pressed="true"]):hover{color:#dc2626}
+.lang-toggle--shell{background:transparent;border:1px solid #42536b;color:#aab9ca}
+.lang-toggle--shell button[aria-pressed="true"]{background:#fff;color:#101d33}
+.lang-toggle--shell button:not([aria-pressed="true"]):hover{color:#fff}
+@media(max-width:1100px){.lang-toggle--home{font-size:10px}}
+@media(max-width:900px){.lang-toggle--home{margin-left:auto}}
+@media(max-width:600px){.lang-toggle--home{font-size:9px}.lang-toggle--home button{padding:5px 7px}}
